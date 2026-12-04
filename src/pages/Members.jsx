@@ -15,8 +15,7 @@ export default function Members() {
     setSearch,
     setGender,
   } = useTableParams();
-
-  const { data, isFetching, refetch } = useUsers(params);
+const { data } = useUsers(params);
   const total = data?.total ?? 0;
 
   return (
@@ -73,18 +72,6 @@ export default function Members() {
                 onPageSizeChange={setPageSize}
               />
             </div>
-
-            <button
-              type="button"
-              onClick={() => refetch()}
-              disabled={isFetching}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#082b4d] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#10436f] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <span className={`text-base ${isFetching ? "animate-spin" : ""}`}>
-                ⟳
-              </span>
-              {isFetching ? "Refreshing..." : "Refresh"}
-            </button>
 
           </div>
 
