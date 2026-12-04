@@ -82,7 +82,7 @@ export default function UsersTable({ params, onSort }) {
   }
 
   return (
-    <div className={isPlaceholderData ? "opacity-50 transition-opacity" : "transition-opacity"}>
+       <div className={`transition-opacity duration-200 ${ isPlaceholderData ? "opacity-75" : "opacity-100"}`} >
 
       {/* Updating indicator */}
       {isFetching && (
@@ -197,15 +197,15 @@ export default function UsersTable({ params, onSort }) {
                 order={params.order}
                 onSort={onSort}
               />
-
+              <th className="min-w-[210px] px-4 py-3 text-xs font-semibold">
               <SortableHeader
-                column="phone"
-                label="Phone"
-                sortBy={params.sortBy}
-                order={params.order}
+               column="firstName"
+              label="Member Name"
+               sortBy={params.sortBy}
+              order={params.order}
                 onSort={onSort}
-              />
-
+                />
+               </th>
               <SortableHeader
                 column="age"
                 label="Age"
